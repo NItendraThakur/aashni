@@ -13,15 +13,9 @@
   --glass: rgba(15, 23, 42, 0.6);
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--background);
@@ -31,15 +25,14 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
+/* Glass morphism */
 .glass {
   background: var(--glass);
   backdrop-filter: blur(12px);
@@ -47,10 +40,12 @@ body {
   border: 1px solid var(--border);
 }
 
+/* Glows */
 .glow-blue {
   box-shadow: 0 0 20px var(--primary-glow), 0 0 60px rgba(37, 99, 235, 0.1);
 }
 
+/* Gradient text */
 .gradient-text {
   background: linear-gradient(135deg, #60a5fa 0%, #2563eb 50%, #818cf8 100%);
   -webkit-background-clip: text;
@@ -58,6 +53,7 @@ body {
   background-clip: text;
 }
 
+/* Mesh grid background */
 .mesh-bg {
   background-image:
     linear-gradient(to right, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
@@ -65,15 +61,28 @@ body {
   background-size: 40px 40px;
 }
 
+/* Section alternating */
+.section-alt {
+  background: rgba(15, 23, 42, 0.25);
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: #000; }
 ::-webkit-scrollbar-thumb { background: #2563eb; border-radius: 2px; }
 
+/* Divider shimmer */
+.divider-line {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(37,99,235,0.4), transparent);
+}
+
+/* Animations */
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
-.marquee-track { animation: marquee 30s linear infinite; }
+.marquee-track { animation: marquee 32s linear infinite; }
 .marquee-track:hover { animation-play-state: paused; }
 
 @keyframes float {
@@ -87,3 +96,18 @@ body {
   50% { box-shadow: 0 0 30px rgba(37,99,235,0.7); }
 }
 .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.06) 50%, transparent 100%);
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes timeline-draw {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}

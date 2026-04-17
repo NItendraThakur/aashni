@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
-const sections = ["Hero", "Impact", "Experience", "Skills", "Education", "Contact"];
+const sections = ["Hero", "About", "Impact", "Experience", "Skills", "Education", "Contact"];
 
 export function Nav() {
   const [open, setOpen] = useState(false);
