@@ -4,14 +4,13 @@ import { motion } from "framer-motion";
 import { ArrowDown, Mail, ExternalLink, Download, Briefcase } from "lucide-react";
 import { resumeData } from "@/lib/resume-data";
 
-const allSkills = [
-  "HPLC-UV/Vis", "LC-MS", "GC-FID", "NanoSight", "DLS", "Zeta Potential",
-  "ICH Q2(R1)", "Bradford Assay", "Western Blot", "AutoDock Vina", "PyMOL",
-  "cGMP", "iPSC Differentiation", "RED", "PAMPA", "GraphPad Prism",
+const baseSkills = [
   "HPLC-UV/Vis", "LC-MS", "GC-FID", "NanoSight", "DLS", "Zeta Potential",
   "ICH Q2(R1)", "Bradford Assay", "Western Blot", "AutoDock Vina", "PyMOL",
   "cGMP", "iPSC Differentiation", "RED", "PAMPA", "GraphPad Prism",
 ];
+// Duplicate for seamless infinite marquee
+const allSkills = [...baseSkills, ...baseSkills];
 
 export function HeroSection() {
   const { basics } = resumeData;

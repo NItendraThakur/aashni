@@ -2,78 +2,118 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
-import { FlaskConical, BarChart3, Users } from "lucide-react";
-import { resumeData } from "@/lib/resume-data";
+import { FlaskConical, BarChart3, Users, ShieldCheck } from "lucide-react";
 
-function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
+const metrics = [
+  {
+    value: 50,
+    suffix: "+",
+    label: "Drug Batches",
+    sub: "QC tested per week — zero delays",
+    icon: FlaskConical,
+    accent: "from-blue-600 to-cyan-500",
+    glow: "rgba(37,99,235,0.25)",
+  },
+  {
+    value: 150,
+    suffix: "+",
+    label: "Complex Samples",
+    sub: "Analyzed for federally-funded PK program",
+    icon: BarChart3,
+    accent: "from-blue-500 to-blue-400",
+    glow: "rgba(59,130,246,0.2)",
+  },
+  {
+    value: 100,
+    suffix: "+",
+    label: "Scientists Trained",
+    sub: "On HPLC platform & compliant documentation",
+    icon: Users,
+    accent: "from-indigo-600 to-blue-500",
+    glow: "rgba(99,102,241,0.2)",
+  },
+  {
+    value: 5,
+    suffix: "+",
+    label: "Analytical Platforms",
+    sub: "HPLC, GC-FID, UV-Vis, RED, VTE qualified",
+    icon: ShieldCheck,
+    accent: "from-blue-700 to-indigo-500",
+    glow: "rgba(67,56,202,0.2)",
+  },
+];
+
+function Counter({ target, suffix, inView }: { target: number; suffix: string; inView: boolean }) {
+  const [val, setVal] = useState(0);
 
   useEffect(() => {
     if (!inView) return;
-    let start = 0;
-    const step = target / 50;
-    const timer = setInterval(() => {
-      start = Math.min(start + step, target);
-      setCount(Math.floor(start));
-      if (start >= target) clearInterval(timer);
-    }, 30);
-    return () => clearInterval(timer);
+    let frame = 0;
+    const total = 50;
+    const id = setInterval(() => {
+      frame++;
+      setVal(Math.round((frame / total) * target));
+      if (frame >= total) clearInterval(id);
+    }, 28);
+    return () => clearInterval(id);
   }, [inView, target]);
 
-  return <span ref={ref}>{count}{suffix}</span>;
+  return <>{val}{suffix}</>;
 }
 
-const icons = [FlaskConical, BarChart3, Users];
-
 export function ImpactStrip() {
-  const { topImpact } = resumeData;
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
+  const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
-    <section id="impact" className="relative py-20 px-4" ref={ref}>
-      <div className="absolute inset-0 bg-gradient-to-b from-black via-blue-950/10 to-black" />
+    <section id="impact" className="relative py-24 px-4 overflow-hidden" ref={ref}>
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-950/8 to-transparent pointer-events-none" />
 
-      <div className="relative max-w-5xl mx-auto">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="text-center text-blue-400 text-xs font-bold tracking-widest uppercase mb-3"
-        >
-          Top 3 Impact
-        </motion.p>
-        <motion.h2
+      <div className="max-w-6xl mx-auto">
+        {/* Header */}
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-center text-3xl md:text-4xl font-black text-white mb-12"
+          className="text-center mb-14"
         >
-          Measurable Results
-        </motion.h2>
+          <span className="text-blue-400 text-xs font-bold tracking-widest uppercase">By the Numbers</span>
+          <h2 className="text-4xl md:text-5xl font-black text-white mt-2">Measurable Impact</h2>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {topImpact.map((item, i) => {
-            const Icon = icons[i];
-            const numericPart = parseInt(item.metric);
+        {/* 4-card grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {metrics.map((m, i) => {
+            const Icon = m.icon;
             return (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 40 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: i * 0.15 }}
-                whileHover={{ scale: 1.03, y: -4 }}
-                className="glass rounded-2xl p-8 text-center group cursor-default glow-blue hover:border-blue-500/40 transition-all"
+                initial={{ opacity: 0, y: 32, scale: 0.97 }}
+                animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+                transition={{ delay: i * 0.12, duration: 0.5, ease: "easeOut" }}
+                whileHover={{ y: -5, scale: 1.02 }}
+                className="relative rounded-2xl border border-slate-800/70 bg-slate-900/60 p-6 overflow-hidden group cursor-default"
+                style={{ boxShadow: inView ? `0 0 30px ${m.glow}` : "none" }}
               >
-                <div className="mx-auto mb-4 h-14 w-14 rounded-xl bg-blue-600/20 flex items-center justify-center group-hover:bg-blue-600/30 transition-all">
-                  <Icon size={26} className="text-blue-400" />
+                {/* Gradient top bar */}
+                <div className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${m.accent}`} />
+
+                {/* Icon */}
+                <div className={`inline-flex h-11 w-11 rounded-xl bg-gradient-to-br ${m.accent} items-center justify-center mb-4 shadow-lg`}>
+                  <Icon size={20} className="text-white" />
                 </div>
-                <div className="text-5xl font-black gradient-text mb-2">
-                  <AnimatedCounter target={numericPart} suffix="+" />
+
+                {/* Number */}
+                <div className={`text-5xl font-black bg-gradient-to-r ${m.accent} bg-clip-text text-transparent mb-1 tabular-nums`}>
+                  <Counter target={m.value} suffix={m.suffix} inView={inView} />
                 </div>
-                <p className="text-white font-semibold text-lg mb-2">{item.label}</p>
+
+                {/* Label */}
+                <p className="text-white font-bold text-base mb-1">{m.label}</p>
+                <p className="text-slate-500 text-xs leading-relaxed">{m.sub}</p>
+
+                {/* Hover glow */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${m.accent} opacity-0 group-hover:opacity-5 transition-opacity rounded-2xl`} />
               </motion.div>
             );
           })}
